@@ -1,0 +1,30 @@
+name: Android
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [android-voice]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-build:
+    name: Assemble debug APK and run unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Gradle and validate the Wrapper
+        uses: gradle/actions/setup-gradle@v4
+      - name: Assemble debug APK and run unit tests
+        working-directory: android
+        run: ./gradlew assembleDebug testDebugUnitTest --stacktrace
