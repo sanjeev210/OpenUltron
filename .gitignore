@@ -131,3 +131,12 @@ learning.db
 minion_logs/
 *.oj-debug.json
 oj-debug.*.json
+
+# Android local SDK configuration, build output and signing material
+/android/local.properties
+/android/.gradle/
+/android/**/build/
+/android/*.jks
+/android/*.keystore
+/android/**/*.jks
+/android/**/*.keystore
